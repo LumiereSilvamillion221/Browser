@@ -1,6 +1,5 @@
 plugins {
     id("com.android.application")
-    id("org.jetbrains.kotlin.android")
 }
 
 val geckoviewVersion: String = providers.gradleProperty("geckoviewVersion").orNull
@@ -8,7 +7,7 @@ val geckoviewVersion: String = providers.gradleProperty("geckoviewVersion").orNu
 
 android {
     namespace = "app.veil.browser"
-    compileSdk = 35
+    compileSdk = 37 // newest GeckoView requires API 37
 
     defaultConfig {
         applicationId = "app.veil.browser"
@@ -25,7 +24,6 @@ android {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
     }
-    kotlinOptions { jvmTarget = "17" }
 }
 
 dependencies {

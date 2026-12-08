@@ -13,7 +13,7 @@ have Mullvad Browser's uniform-fingerprint patches or LibreWolf's full config.
 The workflow looks up the newest GeckoView release itself and rebuilds weekly.
 To pin a version, run the workflow manually and fill in `geckoview_version`.
 
-Local build: install JDK 17, Android SDK 35 and Gradle 8.9, set `geckoviewVersion` in
+Local build: install JDK 17, Android SDK 37 and Gradle 9.6, set `geckoviewVersion` in
 `gradle.properties`, then run `gradle assembleDebug`.
 
 ## What it does
