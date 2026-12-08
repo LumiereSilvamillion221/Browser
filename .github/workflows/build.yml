@@ -50,7 +50,7 @@ jobs:
           gradle assembleDebug -PgeckoviewVersion="$GV_VERSION" --console=plain > build.log 2>&1
           code=$?
           if [ $code -ne 0 ]; then
-            { grep -E '^e: ' build.log | head -40; echo '---'; grep -A25 'What went wrong' build.log | head -45; } > errs.txt
+            { grep -E '^e: |error: ' build.log | head -40; echo '---'; grep -A25 'What went wrong' build.log | head -45; } > errs.txt
             python3 -c "t=open('errs.txt').read()[:6000]; print('::error title=Gradle build failed::'+t.replace('%','%25').replace('\r','%0D').replace('\n','%0A'))"
           fi
           exit $code

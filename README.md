@@ -28,9 +28,10 @@ Local build: install JDK 17, Android SDK 37 and Gradle 9.6, set `geckoviewVersio
 
 ## Not verified yet (I could not compile or run this where it was written)
 
-- GeckoView's API shifts between releases. Most likely trouble spots: the `onLocationChange`
-  signature in `MainActivity.kt` and `GeckoPreferenceController` in `HardenedPrefs.kt`. The
-  compiler will tell you; match the GeckoView javadoc for your version.
+- GeckoView's API shifts between releases. If a build breaks, the likeliest spot is the
+  `GeckoPreferenceController` calls in `HardenedPrefs.java`; match the GeckoView javadoc.
+- The app code is plain Java on purpose: GeckoView's newest releases ship Kotlin libraries
+  newer than the compiler bundled with the Android Gradle Plugin, which breaks Kotlin builds.
 - Open `about:config` and confirm the prefs in `HardenedPrefs.kt` stuck. Failures are logged
   under the tag `VeilPrefs`.
 - Test your fingerprint at coveryourtracks.eff.org. Do not assume it matches Mullvad Browser.
