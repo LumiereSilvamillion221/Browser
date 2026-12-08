@@ -1,0 +1,48 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      geckoview_version:
+        description: "GeckoView version (leave blank for the newest release on maven.mozilla.org)"
+        required: false
+  schedule:
+    - cron: "0 3 * * 1" # weekly rebuild so you pick up new GeckoView security releases
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Resolve GeckoView version
+        id: gv
+        env:
+          INPUT_VERSION: ${{ github.event.inputs.geckoview_version }}
+        run: |
+          V="$INPUT_VERSION"
+          if [ -z "$V" ]; then
+            V=$(curl -fsSL https://maven.mozilla.org/maven2/org/mozilla/geckoview/geckoview-arm64-v8a/maven-metadata.xml \
+              | grep -oP '(?<=<version>)[^<]+' | sort -V | tail -1)
+          fi
+          echo "Using GeckoView $V"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+
+      - name: Build debug APK
+        run: gradle assembleDebug -PgeckoviewVersion=${{ steps.gv.outputs.version }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: veil-debug-apk
+          path: app/build/outputs/apk/debug/*.apk
