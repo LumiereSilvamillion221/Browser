@@ -27,7 +27,7 @@ final class BrowserRuntime {
         rt.getSettings().getContentBlocking()
                 .setEnhancedTrackingProtectionLevel(ContentBlocking.EtpLevel.STRICT);
 
-        HardenedPrefs.apply(rt);
+        HardenedPrefs.apply();
 
         runtime = rt;
         return rt;

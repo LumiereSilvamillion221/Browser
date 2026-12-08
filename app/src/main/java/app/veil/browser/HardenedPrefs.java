@@ -3,7 +3,6 @@ package app.veil.browser;
 import android.util.Log;
 
 import org.mozilla.geckoview.GeckoPreferenceController;
-import org.mozilla.geckoview.GeckoRuntime;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -38,19 +37,19 @@ final class HardenedPrefs {
 
     private HardenedPrefs() {}
 
-    static void apply(GeckoRuntime runtime) {
-        GeckoPreferenceController ctl = runtime.getPreferenceController();
+    /** Call after GeckoRuntime.create(). */
+    static void apply() {
         int branch = GeckoPreferenceController.PREF_BRANCH_USER;
         for (Map.Entry<String, Object> e : PREFS.entrySet()) {
             String name = e.getKey();
             Object v = e.getValue();
             try {
                 if (v instanceof Boolean) {
-                    ctl.setGeckoPref(name, (Boolean) v, branch);
+                    GeckoPreferenceController.setGeckoPref(name, (Boolean) v, branch);
                 } else if (v instanceof Integer) {
-                    ctl.setGeckoPref(name, (Integer) v, branch);
+                    GeckoPreferenceController.setGeckoPref(name, (Integer) v, branch);
                 } else {
-                    ctl.setGeckoPref(name, (String) v, branch);
+                    GeckoPreferenceController.setGeckoPref(name, (String) v, branch);
                 }
             } catch (Throwable t) {
                 Log.w(TAG, "Could not set " + name, t);
