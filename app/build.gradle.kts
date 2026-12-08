@@ -7,7 +7,12 @@ val geckoviewVersion: String = providers.gradleProperty("geckoviewVersion").orNu
 
 android {
     namespace = "app.veil.browser"
-    compileSdk = 37 // newest GeckoView requires API 37
+    // The newest GeckoView requires compileSdk 37.2 (a minor API level)
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
 
     defaultConfig {
         applicationId = "app.veil.browser"
