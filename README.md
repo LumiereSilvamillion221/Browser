@@ -18,6 +18,11 @@ Local build: install JDK 17, Android SDK 37 and Gradle 9.6, set `geckoviewVersio
 
 ## What it does
 
+- Liquid-glass interface: floating translucent bars and buttons over a soft aurora backdrop,
+  a frosted start page, and sheets that blur the app behind them on phones that allow it
+- Settings screen: search engine, fingerprint resistance, HTTPS-only, tracking protection,
+  encrypted DNS provider, clear-on-exit
+- Extensions: install from addons.mozilla.org (recommended list or paste a link), switch on/off, remove
 - GeckoView with HTTPS-only mode and strict tracking protection
 - Always-private session (nothing saved to disk between runs)
 - Starting set of hardened prefs in `HardenedPrefs.kt`: fingerprint resistance, tracker

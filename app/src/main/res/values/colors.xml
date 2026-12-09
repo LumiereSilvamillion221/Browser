@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Light mode -->
+    <color name="aurora_a">#FFC4D4FF</color>
+    <color name="aurora_b">#FFE6C2FF</color>
+    <color name="aurora_c">#FFFFD0AE</color>
+    <color name="orb_1">#A0FF6FD0</color>
+    <color name="orb_2">#907AE8FF</color>
+    <color name="orb_3">#A0FFB84D</color>
+    <color name="orb_end">#00FFFFFF</color>
+
+    <color name="glass_fill_top">#B8FFFFFF</color>
+    <color name="glass_fill_bottom">#5CFFFFFF</color>
+    <color name="glass_stroke">#D9FFFFFF</color>
+    <color name="glass_sheen_top">#A6FFFFFF</color>
+    <color name="glass_sheen_bottom">#00FFFFFF</color>
+    <color name="glass_text">#FF1B1B33</color>
+    <color name="glass_text_dim">#A61B1B33</color>
+    <color name="glass_icon">#FF24244A</color>
+    <color name="sheet_top">#F5FFFFFF</color>
+    <color name="sheet_bottom">#E6F1EAFF</color>
+    <color name="row_fill">#73FFFFFF</color>
+    <color name="row_stroke">#B3FFFFFF</color>
+    <color name="ripple">#332B2B66</color>
+    <color name="accent">#FF6A4DFF</color>
+    <color name="accent_2">#FFD23FB5</color>
+</resources>

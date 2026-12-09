@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- glass orb body -->
+    <path android:pathData="M28,54a26,26 0 1,0 52,0a26,26 0 1,0 -52,0z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="54" android:startY="26" android:endX="54" android:endY="82">
+                <item android:offset="0" android:color="#8CFFFFFF" />
+                <item android:offset="1" android:color="#1FFFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- veil waves, clipped to the orb -->
+    <group>
+        <clip-path android:pathData="M28,54a26,26 0 1,0 52,0a26,26 0 1,0 -52,0z" />
+        <path android:fillColor="#47FFFFFF"
+            android:pathData="M24,56C34,48 42,64 54,56C66,48 74,64 84,56L84,84L24,84z" />
+        <path android:pathData="M24,63C34,55 42,71 54,63C66,55 74,71 84,63L84,84L24,84z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:type="linear" android:startX="0" android:startY="56" android:endX="0" android:endY="84">
+                    <item android:offset="0" android:color="#B3FFFFFF" />
+                    <item android:offset="1" android:color="#2EFFFFFF" />
+                </gradient>
+            </aapt:attr>
+        </path>
+    </group>
+    <!-- rim light -->
+    <path android:strokeWidth="1.6" android:pathData="M28,54a26,26 0 1,0 52,0a26,26 0 1,0 -52,0z">
+        <aapt:attr name="android:strokeColor">
+            <gradient android:type="linear" android:startX="34" android:startY="30" android:endX="76" android:endY="80">
+                <item android:offset="0" android:color="#F2FFFFFF" />
+                <item android:offset="1" android:color="#40FFFFFF" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <!-- glint -->
+    <path android:fillColor="#D9FFFFFF"
+        android:pathData="M36,46C37,38 43,32 51,30.5C45,34 41.5,39 40.5,47z" />
+    <!-- sparkles -->
+    <path android:fillColor="#F2FFFFFF"
+        android:pathData="M79,27L80.6,31.4L85,33L80.6,34.6L79,39L77.4,34.6L73,33L77.4,31.4z" />
+    <path android:fillColor="#B3FFFFFF"
+        android:pathData="M30,79L31,81.8L33.8,83L31,84.2L30,87L29,84.2L26.2,83L29,81.8z" />
+</vector>

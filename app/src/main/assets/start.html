@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veil</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;color:#fff;background:#0b0a1f;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(70vmax 70vmax at 8% 4%,rgba(124,58,237,.65),transparent 60%),
+ radial-gradient(60vmax 60vmax at 98% 32%,rgba(236,72,153,.55),transparent 60%),
+ radial-gradient(75vmax 75vmax at 28% 100%,rgba(251,191,36,.40),transparent 62%),
+ #0b0a1f}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 20px 40px;gap:26px}
+.logo{width:104px;height:104px;border-radius:50%;box-shadow:0 14px 40px rgba(236,72,153,.45),inset 0 0 0 1px rgba(255,255,255,.35)}
+h1{margin:0;font-size:36px;letter-spacing:.5px;font-weight:700}
+.sub{margin:-18px 0 0;opacity:.72;font-size:14px;letter-spacing:.3px}
+form{width:min(540px,100%)}
+.search{display:flex;align-items:center;gap:12px;padding:15px 20px;border-radius:999px;
+ background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,.09));
+ border:1px solid rgba(255,255,255,.34);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 12px 40px rgba(0,0,0,.30);
+ -webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%)}
+.search svg{flex:none;opacity:.85}
+.search input{flex:1;min-width:0;background:none;border:0;outline:0;color:#fff;font-size:17px}
+.search input::placeholder{color:rgba(255,255,255,.66)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(540px,100%)}
+.tile{display:flex;flex-direction:column;align-items:center;gap:9px;padding:16px 6px 14px;border-radius:26px;text-decoration:none;color:#fff;font-size:12.5px;text-align:center;
+ background:linear-gradient(180deg,rgba(255,255,255,.20),rgba(255,255,255,.06));
+ border:1px solid rgba(255,255,255,.26);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);transition:transform .15s}
+.tile:active{transform:scale(.95)}
+.tile i{width:48px;height:48px;border-radius:17px;display:grid;place-items:center;font-style:normal;font-size:23px;
+ background:linear-gradient(135deg,var(--a),var(--b));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 16px rgba(0,0,0,.25)}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main>
+  <svg class="logo" viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bg" x1="0" y1="0" x2="108" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5B2EFF"/><stop offset=".5" stop-color="#EC3FA8"/><stop offset="1" stop-color="#FFA23A"/></linearGradient>
+      <radialGradient id="g1" cx="78" cy="84" r="60" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD84D" stop-opacity=".7"/><stop offset="1" stop-color="#FFD84D" stop-opacity="0"/></radialGradient>
+      <radialGradient id="g2" cx="24" cy="20" r="50" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+      <linearGradient id="orb" x1="54" y1="26" x2="54" y2="82" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+      <linearGradient id="ring" x1="34" y1="30" x2="76" y2="80" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity=".25"/></linearGradient>
+      <linearGradient id="w2" x1="0" y1="56" x2="0" y2="84" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity=".18"/></linearGradient>
+      <clipPath id="c"><circle cx="54" cy="54" r="26"/></clipPath>
+      <clipPath id="mask"><circle cx="54" cy="54" r="54"/></clipPath>
+    </defs>
+    <g clip-path="url(#mask)">
+      <rect width="108" height="108" fill="url(#bg)"/><rect width="108" height="108" fill="url(#g1)"/><rect width="108" height="108" fill="url(#g2)"/>
+      <circle cx="54" cy="54" r="26" fill="url(#orb)"/>
+      <g clip-path="url(#c)">
+        <path d="M24,56C34,48 42,64 54,56C66,48 74,64 84,56L84,84L24,84Z" fill="#fff" fill-opacity=".28"/>
+        <path d="M24,63C34,55 42,71 54,63C66,55 74,71 84,63L84,84L24,84Z" fill="url(#w2)"/>
+      </g>
+      <circle cx="54" cy="54" r="26" fill="none" stroke="url(#ring)" stroke-width="1.6"/>
+      <path d="M36,46C37,38 43,32 51,30.5C45,34 41.5,39 40.5,47Z" fill="#fff" fill-opacity=".85"/>
+      <path d="M79,27L80.6,31.4L85,33L80.6,34.6L79,39L77.4,34.6L73,33L77.4,31.4Z" fill="#fff" fill-opacity=".95"/>
+      <path d="M30,79L31,81.8L33.8,83L31,84.2L30,87L29,84.2L26.2,83L29,81.8Z" fill="#fff" fill-opacity=".7"/>
+    </g>
+  </svg>
+  <h1>Veil</h1>
+  <p class="sub">Private by default</p>
+  <form action="@@ACTION@@" method="get" autocomplete="off">
+    <label class="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M15.5,14h-0.79l-0.28,-0.27C15.41,12.59 16,11.11 16,9.5 16,5.91 13.09,3 9.5,3S3,5.91 3,9.5 5.91,16 9.5,16c1.61,0 3.09,-0.59 4.23,-1.57l0.27,0.28v0.79l5,4.99L20.49,19l-4.99,-5zM9.5,14C7.01,14 5,11.99 5,9.5S7.01,5 9.5,5 14,7.01 14,9.5 11.99,14 9.5,14z"/></svg>
+      <input type="search" name="q" placeholder="Search with @@ENGINE@@" autocapitalize="none" enterkeyhint="search">
+    </label>
+  </form>
+  <nav class="tiles">
+    <a class="tile" href="https://en.wikipedia.org/" style="--a:#60a5fa;--b:#6366f1"><i>📖</i>Wikipedia</a>
+    <a class="tile" href="https://github.com/" style="--a:#a78bfa;--b:#7c3aed"><i>🐙</i>GitHub</a>
+    <a class="tile" href="https://www.openstreetmap.org/" style="--a:#34d399;--b:#059669"><i>🗺️</i>Maps</a>
+    <a class="tile" href="https://mullvad.net/en/check" style="--a:#fbbf24;--b:#f59e0b"><i>🛡️</i>Connection check</a>
+    <a class="tile" href="https://coveryourtracks.eff.org/" style="--a:#f472b6;--b:#db2777"><i>🔍</i>Fingerprint test</a>
+    <a class="tile" href="https://archive.org/" style="--a:#fb923c;--b:#ea580c"><i>🏛️</i>Internet Archive</a>
+  </nav>
+</main>
+</body>
+</html>
